@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070c18">
+  <meta name="description" content="Wonder — thoughtful journeys through extraordinary places.">
+  <title>WONDER — Discover places. Create stories.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#070c18;--ice:#fff;--gold:#d4af37;--emerald:#10b981}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:#fff}
+    button,a{ -webkit-tap-highlight-color:transparent }
+    .serif{font-family:'Cinzel',serif}
+    .hero{position:relative;min-height:100svh;isolation:isolate;overflow:hidden;background:#d9e3e7;color:#080b0d}
+    .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .hero-fallback{position:absolute;inset:0;z-index:-3;background:linear-gradient(135deg,#dce9ed,#9bb5bd 50%,#667f86)}
+    .nav-link{position:relative}
+    .nav-link:after{content:"";position:absolute;left:0;bottom:-7px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+    .nav-link:hover:after{transform:scaleX(1);transform-origin:left}
+    .glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 60px rgba(7,12,24,.12)}
+    .hero-copy{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+    .status-dot{animation:pulse 2s infinite}
+    .primary-cta{transition:transform .25s ease,box-shadow .25s ease}
+    .primary-cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+    .modal-shell{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+    .modal-shell.open{opacity:1;visibility:visible}
+    .modal-panel{transform:translateY(14px) scale(.985);transition:transform .25s ease}
+    .modal-shell.open .modal-panel{transform:translateY(0) scale(1)}
+    .menu-panel{transform:translateX(105%);transition:transform .3s ease}
+    .menu-panel.open{transform:translateX(0)}
+    .focus-ring:focus-visible{outline:2px solid #10b981;outline-offset:4px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="hero" id="home">
+    <div class="hero-fallback" aria-hidden="true"></div>
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="">
+      <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero_bg_train.mp4" type="video/mp4">
+    </video>
+
+    <header class="relative z-20 mx-auto flex w-full max-w-[1800px] items-center justify-between px-5 py-6 sm:px-8 lg:px-14 lg:py-8">
+      <a href="#home" class="focus-ring flex items-center gap-3 text-black" aria-label="Wonder home">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M3 31.5 15.2 12l6.1 9.1 4.1-6.2L37 31.5H3Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+          <path d="m11.1 31.5 8.2-12.8 8.4 12.8M23 31.5l4.7-7.1 4.7 7.1" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+        </svg>
+        <span class="serif text-[18px] font-semibold tracking-[.25em]">WONDER</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-[10px] font-bold uppercase tracking-[.19em] text-black xl:flex" aria-label="Main navigation">
+        <a class="nav-link" href="#destinations">Destinations</a>
+        <a class="nav-link" href="#experiences">Experiences</a>
+        <a class="nav-link" href="#about">About Us</a>
+        <a class="nav-link" href="#guide">Travel Guide</a>
+        <a class="nav-link" href="#journal">Blog</a>
+      </nav>
+
+      <div class="hidden items-center gap-4 sm:flex">
+        <button class="focus-ring grid h-10 w-10 place-items-center rounded-full text-black transition hover:bg-white/20" id="open-search" aria-label="Search destinations">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button class="focus-ring rounded-full border border-black/65 px-5 py-3 text-[9px] font-extrabold uppercase tracking-[.17em] text-black transition hover:bg-black hover:text-white" id="open-itinerary">Plan Your Journey</button>
+      </div>
+
+      <button class="focus-ring grid h-11 w-11 place-items-center rounded-full border border-black/40 text-black xl:hidden" id="open-menu" aria-label="Open navigation menu" aria-expanded="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </header>
+
+    <section class="hero-copy relative z-10 mx-auto flex min-h-[calc(100svh-104px)] max-w-[1200px] flex-col items-center justify-center px-5 pb-28 pt-10 text-center sm:px-8 sm:pb-32">
+      <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-black/20 bg-white/15 px-4 py-2.5 text-[9px] font-extrabold tracking-[.2em] text-black backdrop-blur-md sm:text-[10px]">
+        <span class="status-dot h-2 w-2 rounded-full bg-emerald-500"></span>
+        <span>✧ &nbsp; ALPINE EXPRESS EXPEDITIONS</span>
+      </div>
+      <h1 class="serif max-w-5xl text-[clamp(3.15rem,10.2vw,8.7rem)] font-semibold leading-[.94] tracking-[-.055em] text-black">JOURNEY<br class="sm:hidden"> STAYS</h1>
+      <p class="mt-6 text-sm font-medium tracking-[.025em] text-black sm:mt-7 sm:text-lg">Discover places. Create stories.</p>
+      <button id="explore-now" class="primary-cta focus-ring mt-9 inline-flex items-center gap-5 rounded-full bg-white px-7 py-4 text-[10px] font-extrabold tracking-[.17em] text-black shadow-lg shadow-black/10 sm:mt-11 sm:px-9 sm:py-[18px]">
+        EXPLORE NOW
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <div class="absolute bottom-7 left-6 z-10 hidden items-center gap-3 text-[9px] font-bold uppercase tracking-[.2em] text-black/80 sm:flex lg:left-14">
+      <span class="h-px w-9 bg-black/60"></span> The art of travelling well
+    </div>
+    <div class="absolute bottom-7 right-6 z-10 hidden text-[9px] font-bold uppercase tracking-[.2em] text-black/80 sm:block lg:right-14">46° 33' N &nbsp; 7° 59' E</div>
+  </main>
+
+  <section id="destinations" class="bg-[#070c18] px-6 py-20 text-white sm:px-10 lg:px-16">
+    <div class="mx-auto grid max-w-6xl gap-5 md:grid-cols-[1fr_auto] md:items-end">
+      <div><p class="mb-4 text-[10px] font-bold uppercase tracking-[.25em] text-[#d4af37]">Travel, thoughtfully considered</p><h2 class="serif max-w-2xl text-3xl leading-tight sm:text-5xl">The world is wide.<br>Make every journey matter.</h2></div>
+      <p class="max-w-sm text-sm leading-7 text-white/60">Slow down, take the scenic route, and discover places that stay with you long after you return.</p>
+    </div>
+  </section>
+
+  <div id="search-modal" class="modal-shell fixed inset-0 z-50 grid place-items-center bg-[#070c18]/55 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true">
+    <div class="modal-panel glass w-full max-w-xl rounded-3xl p-6 text-white sm:p-9">
+      <div class="mb-8 flex items-center justify-between"><p class="text-[10px] font-bold uppercase tracking-[.24em] text-white/65">Find your somewhere</p><button class="focus-ring rounded-full p-2 hover:bg-white/10" data-close aria-label="Close search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <h2 id="search-title" class="serif mb-6 text-3xl sm:text-4xl">Where to next?</h2>
+      <form id="search-form" class="flex gap-2 border-b border-white/40 pb-3"><input id="destination-input" class="min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/45" placeholder="Search a destination..." autocomplete="off" aria-label="Search a destination"><button class="focus-ring rounded-full bg-white px-5 py-3 text-[10px] font-extrabold tracking-widest text-black" type="submit">SEARCH</button></form>
+      <p class="mb-4 mt-8 text-[9px] font-bold uppercase tracking-[.2em] text-white/55">A few places to begin</p>
+      <div class="flex flex-wrap gap-2"><button class="tag-pill rounded-full border border-white/25 px-4 py-2 text-xs hover:bg-white/15">Swiss Alps</button><button class="tag-pill rounded-full border border-white/25 px-4 py-2 text-xs hover:bg-white/15">Dolomites</button><button class="tag-pill rounded-full border border-white/25 px-4 py-2 text-xs hover:bg-white/15">Norwegian Fjords</button><button class="tag-pill rounded-full border border-white/25 px-4 py-2 text-xs hover:bg-white/15">Kyoto</button></div>
+      <p id="search-feedback" class="mt-5 min-h-5 text-xs text-emerald-300" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="itinerary-modal" class="modal-shell fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#070c18]/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="itinerary-title" aria-hidden="true">
+    <div class="modal-panel glass my-5 w-full max-w-2xl rounded-3xl p-6 text-white sm:p-9">
+      <div class="mb-7 flex items-center justify-between"><p class="text-[10px] font-bold uppercase tracking-[.24em] text-white/60">A sample Wonder itinerary</p><button class="focus-ring rounded-full p-2 hover:bg-white/10" data-close aria-label="Close itinerary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <p class="mb-3 text-[9px] font-bold uppercase tracking-[.2em] text-[#d4af37]">Switzerland · 5 days / 4 nights</p>
+      <h2 id="itinerary-title" class="serif text-3xl sm:text-4xl">The Alpine Passage</h2>
+      <p class="mt-3 max-w-lg text-sm leading-6 text-white/65">A scenic rail escape through mountain villages, glacier views and timeless alpine towns.</p>
+      <div class="my-8 space-y-5 border-y border-white/15 py-7">
+        <div class="grid grid-cols-[72px_1fr] gap-4"><span class="text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">DAY 01</span><div><h3 class="text-sm font-semibold">Arrive in Zurich</h3><p class="mt-1 text-xs leading-5 text-white/55">Settle in, explore the old town and enjoy a relaxed welcome evening.</p></div></div>
+        <div class="grid grid-cols-[72px_1fr] gap-4"><span class="text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">DAY 02</span><div><h3 class="text-sm font-semibold">Lucerne & the lake</h3><p class="mt-1 text-xs leading-5 text-white/55">Travel to Lucerne for lakeside views and a guided old-town walk.</p></div></div>
+        <div class="grid grid-cols-[72px_1fr] gap-4"><span class="text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">DAY 03</span><div><h3 class="text-sm font-semibold">The mountain express</h3><p class="mt-1 text-xs leading-5 text-white/55">Board a panoramic train and journey into the high alpine landscape.</p></div></div>
+        <div class="grid grid-cols-[72px_1fr] gap-4"><span class="text-[9px] font-bold uppercase tracking-widest text-[#d4af37]">DAY 04–05</span><div><h3 class="text-sm font-semibold">Interlaken & departure</h3><p class="mt-1 text-xs leading-5 text-white/55">Enjoy a free day between lakes and peaks, then depart at leisure.</p></div></div>
+      </div>
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><p class="text-[9px] font-bold uppercase tracking-widest text-white/50">Indicative starting price</p><p class="mt-1 text-2xl font-semibold">€1,890 <span class="text-xs font-normal text-white/50">/ person</span></p></div><a href="mailto:journeys@wonder.travel?subject=Alpine%20Passage%20enquiry" class="focus-ring inline-flex justify-center rounded-full bg-white px-7 py-4 text-[9px] font-extrabold tracking-[.17em] text-black transition hover:-translate-y-0.5">ENQUIRE ABOUT THIS TRIP ↗</a></div>
+      <p class="mt-4 text-[10px] leading-5 text-white/40">Sample concept only. Pricing and availability are illustrative and require confirmation.</p>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="fixed inset-0 z-40 invisible overflow-hidden" aria-hidden="true">
+    <button class="absolute inset-0 h-full w-full bg-[#070c18]/45" id="close-menu-backdrop" aria-label="Close navigation"></button>
+    <nav class="menu-panel glass absolute right-0 top-0 flex h-full w-[min(86vw,390px)] flex-col gap-7 rounded-l-3xl p-8 pt-24 text-white" aria-label="Mobile navigation">
+      <button id="close-menu" class="focus-ring absolute right-6 top-6 rounded-full p-2" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <a href="#destinations" class="mobile-link serif text-2xl">Destinations</a><a href="#experiences" class="mobile-link serif text-2xl">Experiences</a><a href="#about" class="mobile-link serif text-2xl">About Us</a><a href="#guide" class="mobile-link serif text-2xl">Travel Guide</a><a href="#journal" class="mobile-link serif text-2xl">Blog</a>
+      <button id="mobile-plan" class="mt-4 rounded-full border border-white/50 px-6 py-4 text-[10px] font-bold uppercase tracking-widest">Plan Your Journey</button>
+      <button id="mobile-search" class="rounded-full bg-white px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-black">Search destinations</button>
+    </nav>
+  </div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const searchModal = $('#search-modal');
+    const itineraryModal = $('#itinerary-modal');
+    let previousFocus = null;
+
+    function openModal(modal) {
+      previousFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const focusable = modal.querySelector('input,button,a');
+      if (focusable) setTimeout(() => focusable.focus(), 80);
+    }
+    function closeModal(modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!searchModal.classList.contains('open') && !itineraryModal.classList.contains('open')) document.body.style.overflow = '';
+      if (previousFocus && previousFocus.focus) previousFocus.focus();
+    }
+    $('#open-search').addEventListener('click', () => openModal(searchModal));
+    $('#open-itinerary').addEventListener('click', () => openModal(itineraryModal));
+    $('#explore-now').addEventListener('click', () => openModal(itineraryModal));
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeModal(button.closest('.modal-shell'))));
+    [searchModal, itineraryModal].forEach(modal => modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal); }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        if (searchModal.classList.contains('open')) closeModal(searchModal);
+        if (itineraryModal.classList.contains('open')) closeModal(itineraryModal);
+        closeMenu();
+      }
+    });
+
+    $('#search-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const value = $('#destination-input').value.trim();
+      $('#search-feedback').textContent = value ? 'Your search for “' + value + '” is ready. A travel specialist can help shape this journey.' : 'Enter a destination to begin.';
+    });
+    document.querySelectorAll('.tag-pill').forEach(button => button.addEventListener('click', () => {
+      $('#destination-input').value = button.textContent;
+      $('#search-feedback').textContent = 'Selected: ' + button.textContent + '. Press Search to continue.';
+      $('#destination-input').focus();
+    }));
+
+    const mobileMenu = $('#mobile-menu');
+    const menuPanel = mobileMenu.querySelector('.menu-panel');
+    function openMenu() {
+      mobileMenu.classList.remove('invisible');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      $('#open-menu').setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => menuPanel.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      if (mobileMenu.classList.contains('invisible')) return;
+      menuPanel.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      $('#open-menu').setAttribute('aria-expanded', 'false');
+      setTimeout(() => mobileMenu.classList.add('invisible'), 300);
+      if (!searchModal.classList.contains('open') && !itineraryModal.classList.contains('open')) document.body.style.overflow = '';
+    }
+    $('#open-menu').addEventListener('click', openMenu);
+    $('#close-menu').addEventListener('click', closeMenu);
+    $('#close-menu-backdrop').addEventListener('click', closeMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+    $('#mobile-plan').addEventListener('click', () => { closeMenu(); setTimeout(() => openModal(itineraryModal), 320); });
+    $('#mobile-search').addEventListener('click', () => { closeMenu(); setTimeout(() => openModal(searchModal), 320); });
+  </script>
+</body>
+</html>
